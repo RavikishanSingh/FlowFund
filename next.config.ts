@@ -1,7 +1,10 @@
-import type { NextConfig } from "next";
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Turbopack config (Next.js 16 default)
+  turbopack: {},
 
-const nextConfig: NextConfig = {
-  /* config options here */
+  // Silence the workspace root warning
+  experimental: {},
 };
 
 export default nextConfig;

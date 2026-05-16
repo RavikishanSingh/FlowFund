@@ -1,26 +1,248 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  
+  --color-canvas-dark: #000000;
+  --color-canvas-light: #ffffff;
+  --color-primary: #494fdf;
+  --color-primary-bright: #4f55f1;
+  --color-primary-deep: #3a40c4;
+  --color-surface-soft: #f4f4f4;
+  --color-surface-card: #ffffff;
+  --color-surface-deep: #0a0a0a;
+  --color-surface-elevated: #16181a;
+  
+  --color-hairline-light: #e2e2e7;
+  --color-hairline-dark: rgba(255, 255, 255, 0.12);
+  --color-hairline-strong: #191c1f;
+  
+  --color-ink: #191c1f;
+  --color-body: #1f2226;
+  --color-charcoal: #3a3d40;
+  --color-mute: #505a63;
+  --color-ash: #5c5e60;
+  --color-stone: #8d969e;
+  --color-faint: #c9c9cd;
+  --color-on-dark: #ffffff;
+  --color-on-dark-mute: rgba(255, 255, 255, 0.72);
+  --color-on-primary: #ffffff;
+  
+  --color-accent-teal: #00a87e;
+  --color-accent-light-blue: #007bc2;
+  --color-accent-light-green: #428619;
+  --color-accent-yellow: #b09000;
+  --color-accent-warning: #ec7e00;
+  --color-accent-pink: #e61e49;
+  --color-accent-danger: #e23b4a;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    border-color: var(--color-hairline-dark);
+    box-sizing: border-box;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-canvas-dark);
+    color: var(--color-on-dark);
+    font-family: var(--font-sans);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: 0.24px; /* Default body tracking */
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  /* Display typography base styles */
+  h1, h2, h3, h4, h5, h6, .display-text {
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Layout Bands */
+  .band-dark {
+    background-color: var(--color-canvas-dark);
+    color: var(--color-on-dark);
+  }
+  
+  .band-light {
+    background-color: var(--color-canvas-light);
+    color: var(--color-ink);
+  }
+
+  /* Typography Scale */
+  .display-xxl {
+    font-size: clamp(48px, 8vw, 136px);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+
+  .display-xl {
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+  
+  .display-lg {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    background-color: var(--color-canvas-light);
+    color: var(--color-canvas-dark);
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    font-size: 20px;
+    padding: 14px 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--color-surface-soft);
+  }
+  
+  .btn-primary:active {
+    background-color: var(--color-faint);
+  }
+
+  .btn-dark {
+    background-color: var(--color-canvas-dark);
+    color: var(--color-on-dark);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 16px;
+    padding: 14px 28px;
+    transition: opacity 0.2s;
+  }
+  
+  .btn-dark:hover {
+    opacity: 0.9;
+  }
+
+  .btn-outline-dark {
+    background-color: transparent;
+    color: var(--color-on-dark);
+    border: 1px solid var(--color-on-dark);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 16px;
+    padding: 13px 27px;
+    transition: background-color 0.2s;
+  }
+
+  .btn-outline-dark:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .btn-pill-sm {
+    background-color: var(--color-surface-soft);
+    color: var(--color-ink);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 16px;
+    height: 36px;
+    transition: background-color 0.2s;
+  }
+
+  /* Cards */
+  .feature-card-dark {
+    background-color: var(--color-surface-elevated);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    color: var(--color-on-dark);
+  }
+  
+  .feature-card-light {
+    background-color: var(--color-surface-card);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    color: var(--color-ink);
+    border: 1px solid var(--color-hairline-light);
+  }
+  
+  .plan-card-featured {
+    background-color: var(--color-primary);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    color: var(--color-on-primary);
+  }
+
+  /* Inputs */
+  .text-input {
+    background-color: var(--color-canvas-light);
+    color: var(--color-ink);
+    border: 1px solid var(--color-hairline-light);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    height: 56px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  
+  .text-input:focus {
+    border-color: var(--color-primary);
+  }
+  
+  .text-input-dark {
+    background-color: var(--color-surface-elevated);
+    color: var(--color-on-dark);
+    border: 1px solid var(--color-hairline-dark);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    height: 56px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  
+  .text-input-dark:focus {
+    border-color: var(--color-primary);
+  }
+
+  /* Tags */
+  .badge-tag {
+    background-color: var(--color-surface-soft);
+    color: var(--color-ink);
+    border-radius: var(--radius-full);
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  
+  .badge-feature {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border-radius: var(--radius-full);
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 500;
+  }
 }
